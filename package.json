@@ -4,10 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "NODE_ENV=development RUNNING_LOCALLY=true nodemon ./server",
-    "start:production": "NODE_ENV=production RUNNING_LOCALLY=true nodemon ./server",
+    "start": "node init && NODE_ENV=development RUNNING_LOCALLY=true nodemon ./server",
+    "start:production": "node init && NODE_ENV=production RUNNING_LOCALLY=true nodemon ./server",
     "test": "NODE_ENV=test mocha --compilers js:babel-core/register --require ./test/test-helper.js --recursive",
-    "build": "webpack --config webpack.prod.js -p",
+    "build": "node init && webpack --config webpack.prod.js -p",
     "deploy": "NODE_ENV=production fly production"
   },
   "author": "Joshua Comeau",
